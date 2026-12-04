@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>TesteLovable — Meu primeiro site</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--muted:#a8b3ca;--accent:#8b7cff;--cyan:#55d6d0}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 80% 0%,#29235a 0,transparent 38%),var(--bg);color:#f7f8ff;min-height:100vh}
+    .wrap{width:min(1060px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+    .brand{font-weight:800;letter-spacing:-.04em;font-size:20px}.brand span{color:var(--cyan)}.tag{font-size:13px;color:var(--muted)}
+    main{padding:82px 0 60px}.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #8b7cff66;background:#8b7cff18;color:#c9c2ff;padding:8px 13px;border-radius:99px;font-size:13px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.065em;max-width:780px;margin:22px 0}h1 span{background:linear-gradient(90deg,#a99eff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:18px;line-height:1.7;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 54px}
+    button,.link{border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+    button{background:linear-gradient(110deg,var(--accent),#6256df);color:white;box-shadow:0 10px 30px #6256df40}.link{border:1px solid #ffffff28;color:#f7f8ff;background:#ffffff08}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#19233b,#11182a);border:1px solid #ffffff14;border-radius:18px;padding:24px;min-height:165px}
+    .icon{font-size:26px}.card h2{font-size:18px;margin:15px 0 8px}.card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+    .counter{margin-top:22px;padding:22px;border-radius:18px;background:#55d6d010;border:1px solid #55d6d044;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .counter p{margin:4px 0;color:var(--muted)}#count{font-size:28px;font-weight:800;color:var(--cyan)}
+    footer{padding:25px 0 35px;color:#7f8aa4;font-size:13px;border-top:1px solid #ffffff18;margin-top:65px}
+    @media(max-width:700px){main{padding-top:55px}.grid{grid-template-columns:1fr}.card{min-height:auto}.tag{display:none}.lead{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav"><div class="brand">Teste<span>Lovable</span>.</div><div class="tag">Projeto demonstrativo • 2026</div></header>
+    <main>
+      <div class="pill">✦ Site de demonstração funcionando</div>
+      <h1>Ideias simples.<br><span>Possibilidades infinitas.</span></h1>
+      <p class="lead">Este é um mini site de teste criado diretamente no repositório GitHub. Uma página responsiva, com visual moderno e um pequeno recurso interativo.</p>
+      <div class="actions"><button onclick="document.querySelector('#recursos').scrollIntoView({behavior:'smooth'})">Explorar recursos ↓</button><a class="link" href="https://github.com/valldosousall-tech/testelovable" target="_blank" rel="noopener">Ver repositório ↗</a></div>
+      <section class="grid" id="recursos">
+        <article class="card"><div class="icon">🎨</div><h2>Visual moderno</h2><p>Layout escuro, cores em degradê e cartões adaptáveis para celular e computador.</p></article>
+        <article class="card"><div class="icon">📱</div><h2>Responsivo</h2><p>A página se ajusta automaticamente a diferentes tamanhos de tela.</p></article>
+        <article class="card"><div class="icon">⚡</div><h2>Leve e rápido</h2><p>Feito em HTML, CSS e JavaScript puro, sem dependências externas.</p></article>
+      </section>
+      <section class="counter"><div><strong>Teste a interação</strong><p>Clique no botão e veja o contador aumentar.</p><div id="count">0 cliques</div></div><button id="clicker" type="button">Clique aqui +1</button></section>
+    </main>
+    <footer>© 2026 TesteLovable — Página criada para validar a integração com GitHub.</footer>
+  </div>
+  <script>
+    let clicks=0;
+    document.querySelector('#clicker').addEventListener('click',()=>{
+      clicks++;
+      document.querySelector('#count').textContent=clicks+' '+(clicks===1?'clique':'cliques');
+    });
+  </script>
+</body>
+</html>
